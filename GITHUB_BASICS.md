@@ -33,6 +33,8 @@ GitHub is a shared online home for code. Two things make it different from a reg
 | **Conflict** | Two people changed the same lines, and Git needs you to pick which to keep |
 | **Fork** | Your own separate copy of someone else's project, on your GitHub account |
 | **Pull request** | A request asking a project's owner to bring your changes in |
+| **Amend** | Edit your most recent commit |
+| **Force push** | Replace what's on GitHub with your version (use with care) |
 
 ### Commit vs. push
 
@@ -66,10 +68,40 @@ Pulling only adds what you're missing. It never erases your work or takes you ba
 
 1. **Pull:** click **Fetch origin**, then **Pull origin** if it appears.
 2. **Edit** in VS Code and save.
-3. **Commit:** your changed files show under **Changes**. Type a short summary, then click **Commit to main**.
+3. **Commit:** your changed files show under **Changes**. Type a summary in the box at the bottom left (see [Writing commit summaries](#writing-commit-summaries)), then click **Commit to main**.
 4. **Push:** click **Push origin**.
 
-Good summaries say what changed, like `Add clear button` or `Fix rent input label`. Avoid vague ones like `update` or `stuff`.
+### Writing commit summaries
+
+The **summary** is the short label you type in the box at the bottom left of GitHub Desktop, **before** clicking the blue **Commit to main** button. (The button's name is not the summary.)
+
+The summary is what everyone sees in the history, so it should say **what this commit added or changed**, without anyone needing to open the files.
+
+**How to write one:**
+- Usually start with an action word: **Add**, **Fix**, **Update**, **Remove**, or **Change**
+- The very first commit of a project is the exception. It's often just called something like `First version of…`
+- Keep it short, about 3 to 8 words
+- Describe the change, not the process
+
+| ✅ Good | ❌ Not helpful |
+|---|---|
+| `First version of the website and guides` | `Commit to main` |
+| `Add clear button` | `update` |
+| `Fix rent input label` | `stuff` |
+| `Change button color to blue` | `changes` |
+
+There's also an optional **Description** box under the summary for extra details, if you need them.
+
+### Fixing your last commit summary
+
+Typo or wrong summary? You can fix your **most recent** commit:
+
+1. In GitHub Desktop, open the **History** tab.
+2. Right-click the commit → **Amend commit…**
+3. Fix the summary → click **Amend last commit**.
+4. **If you already pushed it**, the top button changes to **Force push origin**. Click it, then confirm.
+
+**Force push** replaces the version on GitHub with yours. Only do it if **nobody has pulled that commit yet**. If teammates already have it, leave the summary as is and write a better one next time, because a force push would make their copy and GitHub's copy no longer match.
 
 ### When several people edit
 
@@ -222,4 +254,5 @@ Start working:   Fetch origin → Pull origin
 Save your work:  write a summary → Commit to main
 Share your work: Push origin
 Undo a change you haven't committed: right-click it → Discard changes
+Fix your last commit summary:        History → right-click → Amend commit…
 ```
