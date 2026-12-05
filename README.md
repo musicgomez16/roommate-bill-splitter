@@ -1,31 +1,35 @@
 # Roommate Bill Splitter
 
-A web app that splits a household's monthly bills evenly between roommates and shows what percent of each person's income their share takes up.
+A web app that splits a household's shared monthly bills evenly between roommates, then checks whether each person can actually afford their share once their own personal bills are counted.
 
 **NJIT · CS 100 · Fall 2026 · Group Project**
 Built with HTML, CSS, JavaScript, and Python (Flask).
 
 ## Why We Built It
 
-Roommates usually split bills evenly, but they rarely earn the same amount. An equal share can be a small part of one person's income and a big part of another's. This app makes that difference easy to see.
+Roommates usually split bills evenly, but they rarely earn the same amount, and they don't all have the same personal bills. An equal share can be easy for one person and too much for another. This app makes that difference easy to see.
 
 ## Features
 
-- Enter any number of roommates and their monthly incomes
-- Enter rent, utilities, internet, and cleaning/food supplies
-- See the household total, each person's equal share, and that share as a percent of their income
+- Add or remove roommates, each with a monthly income and their own personal bills (car loan, student loan, phone, and so on)
+- Enter the shared bills: rent, utilities, internet, and cleaning/food supplies
+- See each person's equal share and how much money they have left over
+- See an affordability status for each person, based on the U.S. housing department's (HUD) cost-burden limits:
+  - **Affordable:** bills are 30% of income or less
+  - **Cost-burdened:** over 30%, up to 50%
+  - **Severely cost-burdened:** over 50%
 - Get a clear message if something is missing
 
 ## Example
 
-| Roommate | Monthly income | Pays | % of income |
-|---|---|---|---|
-| Ana | $4,000 | $925.00 | 23.1% |
-| Ben | $2,500 | $925.00 | 37.0% |
-| Cara | $6,000 | $925.00 | 15.4% |
+| Roommate | Monthly income | Personal bills | Share | Left over | % of income | Status |
+|---|---|---|---|---|---|---|
+| Ana | $4,000 | $0 | $925.00 | $3,075.00 | 23.1% | Affordable |
+| Ben | $2,500 | $0 | $925.00 | $1,575.00 | 37.0% | Cost-burdened |
+| Cara | $6,000 | $1,200 | $925.00 | $3,875.00 | 35.4% | Cost-burdened |
 
-Bills: rent $2,400, utilities $180, internet $75, supplies $120 (total $2,775).
-Everyone pays the same amount, but for Ben it's more than a third of his income.
+Shared bills: rent $2,400, utilities $180, internet $75, supplies $120 (total $2,775).
+Everyone pays the same share. Ben is cost-burdened because he earns the least. Cara earns the most, but her car and student loans push her over the limit too.
 
 ## Getting Started
 
@@ -51,19 +55,17 @@ Everyone pays the same amount, but for Ben it's more than a third of his income.
    |---|---|
    | `python3 app.py` | `python app.py` |
 
-5. **Open** http://127.0.0.1:5000 in your browser.
+5. Your browser **opens the app by itself** at http://127.0.0.1:5000. If it doesn't, open that link.
+
+> Opening `templates/index.html` directly shows the page, but **Calculate Bills** only works while `python3 app.py` is running, because the math happens in Python.
 6. **To stop it**, click in the terminal and press **Control + C** (same on Mac and Windows).
 
 ### Using the app
 
-1. In the roommate box, type **one roommate per line** as `Name, Income`:
-   ```
-   Ana, 4000
-   Ben, 2500
-   Cara, 6000
-   ```
-2. Fill in the four monthly bills.
-3. Click **Calculate Bills**.
+1. Fill in each roommate's **name**, **monthly income**, and **personal bills** (leave personal bills blank if they have none).
+2. Click **+ Add roommate** for more people, or **×** to remove one.
+3. Fill in the four shared monthly bills.
+4. Click **Calculate Bills**.
 
 ## Project Structure
 
@@ -89,9 +91,6 @@ New to the code or to GitHub? Start here:
 
 ## Future Ideas
 
-- A more interactive program/application
-- Results shown in a table
-- Money formatted with commas
 - A live total while typing
 - Adding and removing bill types
 - An option to split by income instead of evenly

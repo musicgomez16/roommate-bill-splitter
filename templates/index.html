@@ -6,51 +6,54 @@
 
     <title>Roommate Bill Splitter</title>
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="../static/style.css">
 </head>
 
 <body>
 
     <h1>Roommate Bill Splitter</h1>
+    <p class="intro">Split the household bills evenly, then see if each roommate can afford their share.</p>
 
-    <h2>Roommate Information</h2>
+    <h2>Roommates</h2>
 
-    <label for="roommates">
-        Roommate names and monthly incomes
-    </label>
+    <p class="hint">Personal bills are what each person pays on their own each month, like a car loan, student loan, or phone bill.</p>
 
-    <p>Enter one roommate per line, using this format: Name, Income</p>
+    <div class="roommate-header">
+        <span>Name</span>
+        <span>Monthly income ($)</span>
+        <span>Personal bills ($)</span>
+        <span></span>
+    </div>
 
-    <textarea id="roommates"
-              placeholder="Alex, 3000&#10;Jordan, 2500&#10;Taylor, 3500"
-              rows="5"></textarea>
+    <div id="roommate-list"></div>
 
-    <h2>Monthly Bills</h2>
+    <button type="button" class="secondary" onclick="addRoommate()">+ Add roommate</button>
+
+    <h2>Shared Monthly Bills</h2>
 
     <div class="row">
         <div>
             <label for="rent">Rent ($)</label>
-            <input type="number" id="rent" min="0" step="0.01">
+            <input type="number" id="rent" min="0" step="0.01" placeholder="0">
         </div>
         <div>
             <label for="utilities">Utilities ($)</label>
-            <input type="number" id="utilities" min="0" step="0.01">
+            <input type="number" id="utilities" min="0" step="0.01" placeholder="0">
         </div>
     </div>
 
     <div class="row">
         <div>
             <label for="internet">Internet ($)</label>
-            <input type="number" id="internet" min="0" step="0.01">
+            <input type="number" id="internet" min="0" step="0.01" placeholder="0">
         </div>
         <div>
             <label for="supplies">Cleaning/Food Supplies ($)</label>
-            <input type="number" id="supplies" min="0" step="0.01">
+            <input type="number" id="supplies" min="0" step="0.01" placeholder="0">
         </div>
     </div>
 
-    <button onclick="calculateBills()">Calculate Bills</button>
+    <button type="button" onclick="calculateBills()">Calculate Bills</button>
 
     <h2>Results</h2>
 
@@ -58,7 +61,7 @@
         Your results will appear here.
     </div>
 
-    <script src="{{ url_for('static', filename='function.js') }}"></script>
+    <script src="../static/function.js"></script>
 
 </body>
 </html>

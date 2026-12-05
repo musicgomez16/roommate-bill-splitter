@@ -99,6 +99,22 @@ def calculate():
 ```
 "When JavaScript sends numbers to `/calculate`, add up the bills and divide by the number of roommates."
 
+Two smaller functions handle the affordability part:
+
+```python
+def affordability(percent):
+    if percent <= 30:
+        return "Affordable"
+    elif percent <= 50:
+        return "Cost-burdened"
+    else:
+        return "Severely cost-burdened"
+
+def leftover(income, share, personal):
+    return income - share - personal
+```
+"Turn a percent into a label" and "work out the money left after all bills." `calculate()` calls both for every roommate.
+
 Before the math, `app.py` also **checks the input**. If a roommate is missing a name or income, or a bill is negative, Python sends back an error message instead of an answer, and JavaScript shows that message on the page.
 
 ### What about Java?
@@ -162,16 +178,18 @@ Flask only looks in folders with these exact names:
 The HTML points to the CSS and JavaScript by name:
 
 ```html
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<script src="{{ url_for('static', filename='function.js') }}"></script>
+<link rel="stylesheet" href="../static/style.css">
+<script src="../static/function.js"></script>
 ```
+
+`../` means "go up one folder." `index.html` is inside `templates`, so `../static/style.css` means "leave `templates`, then go into `static`."
 
 **Names must match exactly**, including capital letters. If the HTML says `style.css` but the file is called `Style.css`, the page can't find it.
 
 ### What happens step by step
 
 1. You run `python3 app.py`. Python starts a small web server on your computer.
-2. You open **http://127.0.0.1:5000** in a browser. (`127.0.0.1` means "this computer.")
+2. Python opens **http://127.0.0.1:5000** in your browser. (`127.0.0.1` means "this computer.")
 3. Python sends `index.html`. The browser sees the links inside it and loads `style.css` and `function.js`.
 4. You type roommates and bills, then click **Calculate Bills**.
 5. JavaScript collects what you typed and sends it to Python at `/calculate`.
@@ -197,7 +215,7 @@ The best way to learn is to change something small and see what happens. Start t
 |---|---|---|
 | Change `background-color: #3b6ea5;` under `button` to `#a53b6e` | `static/style.css` | The button turns pink |
 | Change the text inside `<h1>...</h1>` | `templates/index.html` | The page title changes |
-| Change `Total:` to `Household total:` | `static/function.js` | The results wording changes |
+| Change `Shared bills:` to `Household bills:` | `static/function.js` | The results wording changes |
 | Leave a roommate's income blank and click **Calculate Bills** | (on the page) | Python's error message appears |
 
 After each change, save the file and refresh the browser with **Command + Shift + R** (Mac) or **Ctrl + Shift + R** (Windows). A normal refresh sometimes shows the old version.

@@ -1,15 +1,35 @@
-// Sends the form to Python and shows the results.
+// Adds roommate rows, sends the form to Python, and shows the results.
+
+// Add one empty roommate row to the form
+function addRoommate() {
+    const row = document.createElement("div");
+    row.className = "roommate";
+    row.innerHTML = `
+        <input type="text" class="name" placeholder="Name" aria-label="Name">
+        <input type="number" class="income" placeholder="Monthly income" min="0" step="0.01" aria-label="Monthly income">
+        <input type="number" class="personal" placeholder="Personal bills" min="0" step="0.01" aria-label="Personal bills">
+        <button type="button" class="remove" onclick="this.parentElement.remove()" aria-label="Remove roommate">×</button>
+    `;
+    document.getElementById("roommate-list").appendChild(row);
+}
+
+// Show a number as money with commas, like $2,775.00
+function money(amount) {
+    return "$" + amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 
 async function calculateBills() {
-    // Read the roommates: one per line, "Name, Income"
-    const lines = document.getElementById("roommates").value.trim().split("\n");
-
-    const roommates = lines.map(line => {
-        const [name, income] = line.split(",");
-        return { name: name.trim(), income: Number(income) };
+    // Read each roommate row
+    const roommates = [];
+    document.querySelectorAll(".roommate").forEach(row => {
+        roommates.push({
+            name: row.querySelector(".name").value.trim(),
+            income: Number(row.querySelector(".income").value),
+            personal: Number(row.querySelector(".personal").value)
+        });
     });
 
-    // Read the bills
+    // Read the shared bills
     const bills = {
         "Rent": Number(document.getElementById("rent").value),
         "Utilities": Number(document.getElementById("utilities").value),
@@ -18,25 +38,57 @@ async function calculateBills() {
     };
 
     // Send them to Python (app.py) and wait for the answer
-    const response = await fetch("/calculate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ roommates: roommates, bills: bills })
-    });
+    let response;
+    try {
+        response = await fetch("/calculate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ roommates: roommates, bills: bills })
+        });
+    } catch (error) {
+        // Python isn't running (for example, the file was opened directly)
+        document.getElementById("result").innerHTML =
+            `<p class="error">Python isn't running. In the terminal, run python3 app.py, and the app will open in your browser.</p>`;
+        return;
+    }
 
     const data = await response.json();
 
     if (!response.ok) {
-        document.getElementById("result").textContent = data.error;
+        document.getElementById("result").innerHTML = `<p class="error">${data.error}</p>`;
         return;
     }
 
-    // Show the results as plain lines of text
-    let result = `<p>Total: $${data.total.toFixed(2)}</p>`;
+    // Show the totals, then one table row per roommate
+    let result = `<p class="summary">Shared bills: <strong>${money(data.total)}</strong>
+                  · Each roommate pays <strong>${money(data.share)}</strong></p>`;
+
+    result += `<div class="table-wrap"><table>
+        <tr><th>Roommate</th><th>Personal bills</th><th>Left over</th><th>Status</th></tr>`;
 
     data.roommates.forEach(roommate => {
-        result += `<p>${roommate.name} pays $${roommate.share.toFixed(2)} (${roommate.percent}% of income)</p>`;
+        let badge = "bad";
+        if (roommate.status === "Affordable") {
+            badge = "ok";
+        } else if (roommate.status === "Cost-burdened") {
+            badge = "warn";
+        }
+
+        result += `<tr>
+            <td>${roommate.name}</td>
+            <td>${money(roommate.personal)}</td>
+            <td class="${roommate.left < 0 ? "negative" : ""}">${money(roommate.left)}</td>
+            <td><span class="badge ${badge}">${roommate.status}</span>
+                <span class="percent">${roommate.percent}% of income</span></td>
+        </tr>`;
     });
+
+    result += `</table></div>`;
+    result += `<p class="note">Status counts each roommate's share of the shared bills plus their personal bills. Over 30% of income is cost-burdened; over 50% is severely cost-burdened.</p>`;
 
     document.getElementById("result").innerHTML = result;
 }
+
+// Start with two empty roommate rows
+addRoommate();
+addRoommate();
