@@ -1,16 +1,27 @@
 <!DOCTYPE html>
+<!-- The DOCTYPE line above tells the browser this is a modern HTML page.
+     lang="en" means the page is in English. -->
 <html lang="en">
+<!-- The head holds settings the visitor doesn't see on the page. -->
 <head>
+    <!-- UTF-8 lets the page show any character, like the × and · symbols. -->
     <meta charset="UTF-8">
+    <!-- viewport makes the page fit phone screens instead of looking zoomed out. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- The title shows on the browser tab. -->
     <title>Roommate Bill Splitter</title>
 
+    <!-- link connects the CSS file. ../ means go up one folder
+         (out of templates, into static). -->
     <link rel="stylesheet" href="../static/style.css">
 </head>
 
+<!-- The body is everything you see on the page. -->
 <body>
 
+    <!-- h1 is the biggest heading; h2 is a smaller heading; p is a paragraph.
+         class gives an element a name the CSS uses to style it. -->
     <h1>Roommate Bill Splitter</h1>
     <p class="intro">Split the household bills evenly, then see if each roommate can afford their share.</p>
 
@@ -18,6 +29,8 @@
 
     <p class="hint">Personal bills are what each person pays on their own each month, like a car loan, student loan, or phone bill.</p>
 
+    <!-- div is a box that groups things together; span is a small piece of text.
+         This row shows the column titles above the roommate boxes. -->
     <div class="roommate-header">
         <span>Name</span>
         <span>Monthly income ($)</span>
@@ -25,14 +38,21 @@
         <span></span>
     </div>
 
+    <!-- Empty on purpose: JavaScript (addRoommate in function.js) adds the roommate rows here.
+         id is a unique name, so JavaScript can find this exact box. -->
     <div id="roommate-list"></div>
 
+    <!-- onclick runs a JavaScript function when the button is clicked. -->
     <button type="button" class="secondary" onclick="addRoommate()">+ Add roommate</button>
 
     <h2>Shared Monthly Bills</h2>
 
+    <!-- The class "row" puts two bills side by side (see .row in style.css). -->
     <div class="row">
         <div>
+            <!-- label is the text above a box; for="rent" links it to the box with id="rent".
+                 type="number" only allows numbers, min="0" blocks negatives, step="0.01" allows cents,
+                 and placeholder is the gray hint text shown in an empty box. -->
             <label for="rent">Rent ($)</label>
             <input type="number" id="rent" min="0" step="0.01" placeholder="0">
         </div>
@@ -53,14 +73,18 @@
         </div>
     </div>
 
+    <!-- Clicking runs calculateBills() in function.js, which sends everything to Python. -->
     <button type="button" onclick="calculateBills()">Calculate Bills</button>
 
     <h2>Results</h2>
 
+    <!-- JavaScript replaces this text with the results table. -->
     <div id="result">
         Your results will appear here.
     </div>
 
+    <!-- script loads the JavaScript file. It goes at the bottom so the page
+         is built before the code runs. -->
     <script src="../static/function.js"></script>
 
 </body>

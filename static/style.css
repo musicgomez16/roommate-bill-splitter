@@ -7,11 +7,15 @@ html {
 body {
     font-family: Arial, sans-serif;
     background-color: white;
+    /* max-width keeps the card from getting too wide; margin: 40px auto centers it. */
     max-width: 680px;
     margin: 40px auto;
     padding: 30px;
     color: #2b2f36;
+    /* border-radius rounds the corners. */
     border-radius: 12px;
+    /* box-shadow adds the soft shadow around the card.
+       rgba is a color plus how see-through it is (0.08 = very light). */
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -38,12 +42,15 @@ h2 {
     color: #3b6ea5;
 }
 
+/* display: block puts each label on its own line, above its box. */
 label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
 }
 
+/* A comma means these styles apply to both. box-sizing: border-box keeps
+   the padding inside the width, so boxes don't stick out of the card. */
 input, textarea {
     width: 100%;
     padding: 10px;
@@ -56,10 +63,12 @@ input, textarea {
 
 /* Puts two inputs side by side */
 .row {
+    /* flex lines the boxes up in a row; gap is the space between them. */
     display: flex;
     gap: 15px;
 }
 
+/* > div means the boxes directly inside .row. flex: 1 makes them share the width equally. */
 .row > div {
     flex: 1;
 }
@@ -71,13 +80,16 @@ button {
     color: white;
     border: none;
     border-radius: 8px;
+    /* cursor: pointer shows the hand icon, so it looks clickable. */
     cursor: pointer;
 }
 
+/* :hover means while the mouse is over it. */
 button:hover {
     background-color: #2d5683;
 }
 
+/* # styles the ONE element with that id; a . styles EVERY element with that class. */
 #result {
     margin-top: 20px;
     padding: 15px;
@@ -88,6 +100,7 @@ button:hover {
 /* Results table */
 table {
     width: 100%;
+    /* border-collapse joins the cell borders into single lines. */
     border-collapse: collapse;
 }
 
@@ -105,6 +118,8 @@ th {
 .roommate-header,
 .roommate {
     display: grid;
+    /* grid lines things up in columns, like a table. fr = a share of the space:
+       name gets a bit more (1.3), income and bills get 1 each, and the × gets 36px. */
     grid-template-columns: 1.3fr 1fr 1fr 36px;
     gap: 10px;
     align-items: center;
@@ -157,6 +172,7 @@ th {
     margin-top: 0;
 }
 
+/* overflow-x: auto lets the table scroll sideways on small screens instead of spilling out. */
 .table-wrap {
     overflow-x: auto;
 }
@@ -187,6 +203,7 @@ th {
 .badge {
     display: inline-block;
     padding: 3px 10px;
+    /* 999px makes the ends fully round (a pill shape). */
     border-radius: 999px;
     font-size: 13px;
     font-weight: bold;
@@ -209,6 +226,7 @@ th {
 }
 
 /* Phones: stack each roommate's boxes */
+/* @media = rules that only apply when the screen is 560px wide or less (phones). */
 @media (max-width: 560px) {
     body {
         margin: 0;
