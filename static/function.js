@@ -56,6 +56,11 @@ async function calculateBills() {
         "Cleaning/Food Supplies": Number(document.getElementById("supplies").value)
     };
 
+    // Read the miscellaneous box and the month box
+    // An empty number box gives 0, and an empty month means Python uses this month.
+    const misc = Number(document.getElementById("misc").value);
+    const month = document.getElementById("month").value.trim();
+
     // Send them to Python (app.py) and wait for the answer
     // let makes a variable that can be changed later.
     let response;
@@ -67,7 +72,7 @@ async function calculateBills() {
         response = await fetch("/calculate", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ roommates: roommates, bills: bills })
+            body: JSON.stringify({ roommates: roommates, bills: bills, misc: misc, month: month })
         });
     } catch (error) {
         // Python isn't running (for example, the file was opened directly)
@@ -90,6 +95,17 @@ async function calculateBills() {
     // ${ } inside backticks works like { } in a Python f-string.
     let result = `<p class="summary">Shared bills: <strong>${money(data.total)}</strong>
                   · Each roommate pays <strong>${money(data.share)}</strong></p>`;
+
+    // Show the miscellaneous amount and how much everyone spent in total (shared + personal bills).
+    result += `<p class="summary">Miscellaneous: <strong>${money(data.misc)}</strong>
+               · Total spent by everyone in ${data.month}: <strong>${money(data.spent)}</strong></p>`;
+
+    // data.comparison is null (like None in Python) when no earlier month is saved yet.
+    if (data.comparison === null) {
+        result += `<p class="note">No earlier month saved yet, so there is nothing to compare with.</p>`;
+    } else {
+        result += `<p class="summary">${data.comparison.message}</p>`;
+    }
 
     // += adds more text to the end, same as in Python. <tr> = table row, <th> = header cell.
     result += `<div class="table-wrap"><table>
