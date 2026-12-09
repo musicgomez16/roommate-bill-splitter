@@ -19,6 +19,9 @@ Roommates usually split bills evenly, but they rarely earn the same amount, and 
   - **Cost-burdened:** over 30%, up to 50%
   - **Severely cost-burdened:** over 50%
 - Get a clear message if something is missing
+- Miscellaneous expenses are added to the shared total and split evenly
+- Every calculation is saved to a text file (`results.txt`)
+- Compare this month's total spending to an earlier month
 
 ## Example
 
@@ -63,10 +66,20 @@ Everyone pays the same share. Ben is cost-burdened because he earns the least. C
 ### Using the app
 
 1. Fill in each roommate's **name**, **monthly income**, and **personal bills** (leave personal bills blank if they have none).
-2. Click **+ Add roommate** for more people, or **×** to remove one.
-3. Fill in the four shared monthly bills.
-4. Click **Calculate Bills**.
+2. Click **+ Add roommate** for more people, or **×** to remove one. The page starts with two rows, so remove any row you aren't using.
+3. Fill in the shared monthly bills, plus **Miscellaneous** if there are any other costs.
+4. Optional: type a **month** like `2026-11`. If you leave it empty, the current month is used.
+5. Click **Calculate Bills**.
+6. To compare months, calculate an earlier month first (like `2026-11`), then a later one (like `2026-12`). A comparison message appears under the totals.
 
+### Saved files
+
+Each time you click **Calculate Bills**, the app creates or updates two files in the project folder:
+
+- `results.txt`: a readable summary of every calculation
+- `history.json`: the total spent each month, used for the comparison
+
+Both are made automatically and are ignored by Git, so each person gets their own copy.
 ## Project Structure
 
 ```
